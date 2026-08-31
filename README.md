@@ -1,78 +1,80 @@
-# auto refactor 0-1
-# auto refactor 1-1
-# auto refactor 2-1
-# auto refactor 3-1
-# auto refactor 4-1
-# auto refactor 5-1
-# auto refactor 6-1
-# auto refactor 7-1
-# auto refactor 8-1
-# auto refactor 9-1
-# auto refactor 10-1
-# auto refactor 11-1
-# auto refactor 12-1
-# auto refactor 13-1
-# auto refactor 14-1
-# auto refactor 15-1
-# auto refactor 16-1
-# auto refactor 17-1
-# auto refactor 18-1
-# auto refactor 19-1
-# auto refactor 20-1
-# auto refactor 21-1
-# auto refactor 22-1
-# auto refactor 23-1
-# auto refactor 24-1
-# auto refactor 25-1
-# auto refactor 26-1
-# auto refactor 27-1
-# auto refactor 28-1
-# auto refactor 29-1
-# auto refactor 30-1
-# auto refactor 31-1
-# auto refactor 32-1
-# auto refactor 33-1
-# auto refactor 34-1
-# auto refactor 35-1
-# auto refactor 36-1
-# auto refactor 37-1
-# auto refactor 38-1
-# auto refactor 39-1
-# auto refactor 40-1
-# auto refactor 41-1
-# auto refactor 42-1
-# auto refactor 43-1
-# auto refactor 44-1
-# auto refactor 45-1
-# auto refactor 46-1
-# auto refactor 47-1
-# auto refactor 48-1
-# auto refactor 49-1
-# auto refactor 50-1
-# auto refactor 51-1
-# auto refactor 52-1
-# auto refactor 53-1
-# auto refactor 54-1
-# auto refactor 55-1
-# auto refactor 56-1
-# auto refactor 57-1
-# auto refactor 58-1
-# auto refactor 59-1
-# auto refactor 60-1
-# auto refactor 61-1
-# auto refactor 62-1
-# auto refactor 63-1
-# auto refactor 64-1
-# auto refactor 65-1
-# auto refactor 66-1
-# auto refactor 67-1
-# auto refactor 68-1
-# auto refactor 69-1
-# auto refactor 70-1
-# auto refactor 71-1
-# auto refactor 72-1
-# auto refactor 73-1
-# auto refactor 74-1
-# auto refactor 75-1
-# auto refactor 76-1
-# auto refactor 77-1
+# PHERL-UCDI++
+**Physics-informed Hybrid Explainable Urban Cooling Decision Intelligence Platform**
+
+*Official Submission for the ISRO Bharatiya Antariksh Hackathon 2026*
+
+---
+
+## 🌍 Problem Statement
+Optimizing Urban Heat Mitigation and Cooling Strategies via AIML.
+
+Current approaches to Urban Heat Island (UHI) mapping rely heavily on predicting temperature for isolated pixels (tabular machine learning). PHERL-UCDI++ challenges this approach with a novel scientific thesis: **Urban heat is a topological graph phenomenon governed by spatial advection and morphological networks, not just isolated pixel characteristics.** 
+
+This platform does not merely ask *where* cities are hot. It asks *how India should cool its cities scientifically, equitably, economically, and resiliently*.
+
+## 📡 Dataset
+The dataset represents a 5km × 5km prototype grid over Ahmedabad, generated at a 50m spatial resolution. It fuses multiple multimodal datasets:
+- **Thermal:** Landsat 8/9 LST
+- **Optical:** Sentinel 2 (NDVI, NDBI, NDWI, Albedo proxy)
+- **Meteorology:** ERA5 (Temperature, Humidity, Wind U/V, Pressure, Solar Radiation)
+- **Urban:** OpenStreetMap, GHSL
+- **Socioeconomic:** WorldPop, VIIRS Night Lights
+
+## 🔬 Methodology & Architecture
+PHERL-UCDI++ extracts raw satellite data, engineers 39 physical and socioeconomic features, and constructs a spatial graph representation of the city (9,555 nodes).
+
+The core **Digital Twin** leverages a **Graph Convolutional Network (GCN)**, which mathematically proved its superiority by outperforming strong tabular baselines (XGBoost, LightGBM, Random Forest) through its ability to capture neighborhood thermodynamic interactions. 
+
+The platform then utilizes gradient-based explainability, counterfactual simulations, and the NSGA-II genetic algorithm to synthesize Pareto-optimal cooling strategies.
+
+## 📊 Results & Scientific Validation
+1. **Model Leaderboard:** GCN (RMSE: 0.438°C, R²: 0.902) outperformed the best tabular baseline, XGBoost (RMSE: 0.563°C, R²: 0.837).
+2. **Physics Sanity Checks (Passed):** 
+   - NDVI increase (+1σ) → Cooling (-0.10°C)
+   - Albedo increase (+1σ) → Cooling (-0.03°C)
+   - NDBI increase (+1σ) → Heating (+0.16°C)
+3. **Counterfactual Interventions:** Demonstrated measurable cooling yields from Tree Plantation and Cool Roofs deployments on the top 10 urban hotspots.
+
+## 💻 Decision Support Dashboard
+An interactive Streamlit dashboard serves as the platform's frontend, providing policymakers with an executive overview, interactive urban heat maps, model explainability interfaces, and an NSGA-II portfolio optimization engine with adjustable budget constraints.
+
+## 🛠️ Installation & Reproducibility
+```bash
+# Clone repository
+git clone https://github.com/Khushijangra/PHERL-UCDI.git
+cd PHERL-UCDI
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the decision-support dashboard
+streamlit run dashboard/app.py
+```
+
+### Reproducibility
+The `v1.0-isro-final` release ensures absolute reproducibility. All critical data, models, and reports are hashed in `artifact_manifest.json`. To verify the cryptographic integrity of the environment:
+```bash
+python -m src.validation.freeze_artifacts
+```
+
+## 📁 Repository Structure
+```text
+PHERL-UCDI/
+├── data/
+│   ├── raw/                 # Earth Engine extractions
+│   └── processed/           # Master Feature Cube & Graph Datasets
+├── src/
+│   ├── data/                # Downloaders and packagers
+│   ├── features/            # Feature engineering
+│   ├── graph/               # PyTorch Geometric construction
+│   ├── models/              # GCN, baselines, and NSGA-II engine
+│   └── validation/          # Explainability & Counterfactual engines
+├── models/                  # Pre-trained weights and metadata
+├── reports/                 # Results, CSVs, and PNG plots
+├── dashboard/               # Streamlit application
+├── configs/                 # Experiment hyperparameter JSONs
+└── requirements.txt
+```
+
+## 📜 Citation & License
+This project was developed for the ISRO Bharatiya Antariksh Hackathon 2026. Code released under the MIT License.
